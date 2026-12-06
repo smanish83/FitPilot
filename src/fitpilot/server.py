@@ -246,6 +246,8 @@ def recovery_impact(start: str | None = None, end: str | None = None, chart_fact
         for factor in data.get("factors", []):
             factor.pop("pairs", None)  # keep the reply small; the chart shows them
         return _with_chart(f"recovery_{chart_factor}", png, data)
+    except ValueError as error:
+        return [json.dumps({"error": str(error)})]
     finally:
         store.close()
 

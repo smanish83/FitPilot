@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fitpilot"
-version = "0.1.2"
+version = "0.1.3"
 description = "MCP server that pulls your health and fitness data into one local store and turns it into progress charts, strength maxes, focus areas and PDF reports."
 readme = "README.md"
 requires-python = ">=3.11"
