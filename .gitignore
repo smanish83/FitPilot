@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Never commit credentials or personal health data
+.env
+*.db
+*.sqlite
+tokens.json
+export.zip
+export.xml
+apple_health_export/
+samsunghealth_*/
+reports/
+charts/
