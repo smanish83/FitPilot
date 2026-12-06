@@ -49,6 +49,10 @@ def test_report_on_empty_store_is_a_message_not_a_crash(store):
     assert "error" in report.generate_pdf(store)
 
 
+def test_report_for_a_year_with_no_data_is_a_message(demo_store):
+    assert "error" in report.generate_pdf(demo_store, year=2020)
+
+
 def test_tools_end_to_end(isolated_home):
     loaded = data(call("load_demo_data"))
     assert loaded["workouts"] > 250 and loaded["source"] == "demo"

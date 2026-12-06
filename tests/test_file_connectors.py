@@ -232,3 +232,12 @@ def test_unknown_and_retired_sources_explain_themselves(store):
     assert "google_health" in str(error.value)
     with pytest.raises(ConnectorError):
         connectors.import_file(store, "nope", "/tmp/x")
+
+
+def test_csv_rows_with_extra_or_missing_cells_import(store, tmp_path):
+    path = tmp_path / "ragged.csv"
+    path.write_text("date,exercise,weight,reps\n2026-01-05,Back Squat,225,5,\n2026-01-06,Deadlift,315\n")
+    result = connectors.import_file(store, "strength_csv", path)
+    assert result.strength_sets == 2
+    reps = {s["exercise"]: s["reps"] for s in store.sets()}
+    assert reps == {"Back Squat": 5, "Deadlift": None}
