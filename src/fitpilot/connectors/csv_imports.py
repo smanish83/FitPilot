@@ -79,7 +79,12 @@ def _read(path: str | Path) -> tuple[list[str], list[dict[str, str]]]:
         except csv.Error:
             dialect = csv.excel
         reader = csv.DictReader(handle, dialect=dialect)
-        rows = [{(k or "").strip(): (v or "").strip() for k, v in row.items()} for row in reader]
+        # DictReader files surplus cells (a trailing comma, say) under the key None
+        # as a list, and fills missing cells with None; drop the one, blank the other.
+        rows = [
+            {k.strip(): (v or "").strip() for k, v in row.items() if k is not None and not isinstance(v, list)}
+            for row in reader
+        ]
         return [h.strip() for h in (reader.fieldnames or [])], rows
 
 
