@@ -109,6 +109,8 @@ def generate_pdf(
         d = date.fromisoformat(end)
         start = d.replace(year=d.year - 1).isoformat() if not (d.month == 2 and d.day == 29) else d.replace(year=d.year - 1, day=28).isoformat()
     start, end = max(start, first), min(end, last)
+    if start > end:
+        return {"error": f"No data in that period. Stored data runs from {first} to {last}."}
     system = config.units()
     dist_unit, wt_unit = units.distance_unit(system), units.weight_unit(system)
     st = _styles()
