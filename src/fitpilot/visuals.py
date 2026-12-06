@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 
 from . import charts, config, units
 from .analytics import recovery, running, strength, summary
@@ -86,7 +86,7 @@ def _metric_title(column: str, distance_unit: str) -> str:
     return titles[column]
 
 
-def _number_format(column: str):
+def _number_format(column: str) -> Callable[[float], str]:
     """Choose whole-number or decimal formatting for a summary metric."""
     if column in _DECIMAL_METRICS:
         return lambda value: f"{value:,.1f}"
