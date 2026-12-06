@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
             out = {"source": args.source, "rows_deleted": store.clear_source(args.source)}
         print(json.dumps(out, indent=2))
         return 0
-    except ConnectorError as error:
+    except (ConnectorError, ValueError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
